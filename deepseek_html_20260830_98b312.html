@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5">
+    <title>NovaByte · Desarrollo Digital</title>
+    <meta name="description" content="NovaByte: desarrollo web, apps, sistemas y automatizaciones. Oferta de apertura desde US$20. Cotiza tu proyecto.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0b0d10;
+            color: #eef2f6;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #14181c; }
+        ::-webkit-scrollbar-thumb { background: #1e90ff; border-radius: 12px; }
+
+        a { text-decoration: none; color: inherit; }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* neón / acentos */
+        .neon-text {
+            color: #1e90ff;
+            text-shadow: 0 0 8px rgba(30, 144, 255, 0.3);
+        }
+        .badge-neon {
+            display: inline-block;
+            background: rgba(30, 144, 255, 0.12);
+            border: 1px solid #1e90ff44;
+            padding: 6px 18px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            letter-spacing: 0.3px;
+            backdrop-filter: blur(4px);
+        }
+
+        /* HEADER / NAV */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 0;
+            flex-wrap: wrap;
+            border-bottom: 1px solid #1e2a36;
+            position: sticky;
+            top: 0;
+            background: #0b0d10ee;
+            backdrop-filter: blur(12px);
+            z-index: 100;
+            transition: 0.3s;
+        }
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            cursor: default;
+        }
+        .logo span { color: #1e90ff; }
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+        .nav-links a {
+            position: relative;
+            transition: 0.2s;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0%;
+            height: 2px;
+            background: #1e90ff;
+            transition: 0.3s;
+        }
+        .nav-links a:hover::after { width: 100%; }
+        .nav-links a:hover { color: #1e90ff; }
+
+        /* HERO */
+        .hero {
+            padding: 60px 0 70px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            animation: fadeUp 0.9s ease-out;
+        }
+        @keyframes fadeUp {
+            0% { opacity: 0; transform: translateY(30px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        .hero-tag {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #7aa9ff;
+            letter-spacing: 0.5px;
+        }
+        .hero h1 {
+            font-size: clamp(2.6rem, 8vw, 4.8rem);
+            font-weight: 800;
+            line-height: 1.1;
+            max-width: 900px;
+        }
+        .hero h1 .highlight {
+            background: linear-gradient(145deg, #1e90ff, #5ba3ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero-sub {
+            font-size: 1.25rem;
+            max-width: 600px;
+            color: #b6c8db;
+            font-weight: 400;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin: 6px 0 12px;
+        }
+        .btn-primary {
+            background: #1e90ff;
+            color: #0b0d10;
+            font-weight: 600;
+            padding: 14px 36px;
+            border-radius: 60px;
+            border: none;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.25s;
+            box-shadow: 0 0 20px #1e90ff55;
+            display: inline-block;
+        }
+        .btn-primary:hover {
+            background: #3aa0ff;
+            transform: scale(1.04) translateY(-2px);
+            box-shadow: 0 0 35px #1e90ff99;
+        }
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid #3a4a5a;
+            color: #eef2f6;
+            font-weight: 600;
+            padding: 14px 36px;
+            border-radius: 60px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.25s;
+            display: inline-block;
+        }
+        .btn-outline:hover {
+            border-color: #1e90ff;
+            background: #1e90ff11;
+            transform: translateY(-2px);
+        }
+
+        /* OFERTA */
+        .offer-box {
+            background: linear-gradient(145deg, #0f1a26, #141e2b);
+            border-left: 6px solid #1e90ff;
+            padding: 16px 26px;
+            border-radius: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 16px 30px;
+            margin: 12px 0 8px;
+            box-shadow: 0 8px 30px #00000055;
+            transition: 0.3s;
+            cursor: default;
+        }
+        .offer-box:hover { border-left-width: 10px; }
+        .offer-box .fire { font-size: 1.7rem; animation: pulse 2s infinite; }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+            100% { transform: scale(1); }
+        }
+        .offer-box strong { font-size: 1.25rem; font-weight: 700; }
+        .offer-box .desc { color: #b0c8e0; font-weight: 500; }
+        .offer-box .highlight-price {
+            background: #1e90ff;
+            padding: 4px 18px;
+            border-radius: 40px;
+            font-weight: 700;
+            color: #0b0d10;
+        }
+
+        /* SECCIONES */
+        section {
+            padding: 70px 0 50px;
+            border-top: 1px solid #1e2a36;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .section-title {
+            font-size: 2.4rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        .section-sub {
+            color: #9bb1c9;
+            margin-bottom: 40px;
+        }
+
+        /* SERVICIOS */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 24px;
+        }
+        .service-card {
+            background: #131c26;
+            padding: 28px 18px;
+            border-radius: 28px;
+            text-align: center;
+            border: 1px solid #1f2d3b;
+            transition: 0.3s;
+            box-shadow: 0 4px 12px #00000033;
+            cursor: default;
+        }
+        .service-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            border-color: #1e90ff88;
+            box-shadow: 0 12px 40px #00000088, 0 0 20px #1e90ff33;
+        }
+        .service-card .icon { font-size: 2.8rem; margin-bottom: 10px; }
+        .service-card h4 { font-weight: 600; font-size: 1.1rem; }
+
+        /* PORTAFOLIO */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        .portfolio-item {
+            background: #111b25;
+            border-radius: 28px;
+            overflow: hidden;
+            border: 1px solid #1f2d3b;
+            transition: 0.35s;
+            cursor: default;
+        }
+        .portfolio-item:hover {
+            transform: translateY(-8px) scale(1.01);
+            border-color: #1e90ff88;
+            box-shadow: 0 16px 40px #00000077;
+        }
+        .portfolio-img {
+            background: #1a2836;
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: #1e90ff55;
+            transition: 0.3s;
+        }
+        .portfolio-item:hover .portfolio-img {
+            color: #1e90ffaa;
+            background: #1f3140;
+        }
+        .portfolio-info { padding: 18px 20px 24px; }
+        .portfolio-info h4 { font-weight: 600; }
+        .portfolio-info p { font-size: 0.9rem; color: #a0b8d0; }
+        .demo-tag {
+            display: inline-block;
+            background: #1e90ff22;
+            color: #7ab0ff;
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 4px 14px;
+            border-radius: 40px;
+            margin-top: 8px;
+            border: 1px solid #1e90ff33;
+        }
+
+        /* POR QUÉ */
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+        .why-item {
+            background: #111b25;
+            padding: 22px 16px;
+            border-radius: 30px;
+            text-align: center;
+            border: 1px solid #1f2d3b;
+            transition: 0.3s;
+            cursor: default;
+        }
+        .why-item:hover {
+            transform: scale(1.05);
+            border-color: #1e90ff66;
+            box-shadow: 0 0 30px #1e90ff22;
+        }
+        .why-item .emoji-big { font-size: 2.6rem; display: block; margin-bottom: 6px; }
+
+        /* FORMULARIO */
+        .form-card {
+            background: #111b25;
+            padding: 40px 32px;
+            border-radius: 40px;
+            border: 1px solid #1f2d3b;
+            max-width: 720px;
+            transition: 0.3s;
+        }
+        .form-card:hover { border-color: #1e90ff66; box-shadow: 0 0 40px #1e90ff11; }
+        .form-group { margin-bottom: 22px; }
+        .form-group label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 6px;
+            font-size: 0.95rem;
+        }
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 14px 18px;
+            background: #0b0f14;
+            border: 1px solid #28333f;
+            border-radius: 30px;
+            color: #eef2f6;
+            font-size: 1rem;
+            transition: 0.25s;
+        }
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+            outline: none;
+            border-color: #1e90ff;
+            box-shadow: 0 0 0 3px #1e90ff33, 0 0 20px #1e90ff22;
+        }
+        .form-group textarea { min-height: 110px; resize: vertical; }
+
+        .btn-whatsapp {
+            background: #25D366;
+            color: #0b0d10;
+            font-weight: 700;
+            padding: 16px 34px;
+            border-radius: 60px;
+            border: none;
+            font-size: 1.1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 0 20px #25D36644;
+        }
+        .btn-whatsapp:hover {
+            transform: scale(1.04) translateY(-2px);
+            background: #30e07a;
+            box-shadow: 0 0 40px #25D36688;
+        }
+
+        /* CONTACTO */
+        .contact-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px 50px;
+            margin: 20px 0 10px;
+        }
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+        .contact-item span { font-size: 1.8rem; }
+        .contact-item a { transition: 0.2s; }
+        .contact-item a:hover { color: #1e90ff; }
+
+        /* FLOAT WA */
+        .float-wa {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            background: #25D366;
+            color: #0b0d10;
+            width: 64px;
+            height: 64px;
+            border-radius: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.8rem;
+            box-shadow: 0 6px 28px #25d36699;
+            transition: 0.3s;
+            z-index: 999;
+            animation: pulse-float 2.5s infinite;
+        }
+        @keyframes pulse-float {
+            0% { box-shadow: 0 6px 28px #25d36688; }
+            50% { box-shadow: 0 6px 48px #25d366cc; transform: scale(1.06); }
+            100% { box-shadow: 0 6px 28px #25d36688; }
+        }
+        .float-wa:hover {
+            transform: scale(1.12) rotate(-4deg);
+            background: #34e07a;
+        }
+
+        /* FOOTER */
+        .footer {
+            padding: 28px 0 20px;
+            border-top: 1px solid #1e2a36;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+            color: #778fa8;
+            font-size: 0.9rem;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            nav { flex-direction: column; gap: 16px; align-items: flex-start; }
+            .nav-links { gap: 18px; flex-wrap: wrap; }
+            .hero { padding: 30px 0 40px; }
+            .offer-box { flex-direction: column; align-items: flex-start; }
+            .form-card { padding: 28px 18px; }
+            .float-wa { width: 56px; height: 56px; font-size: 2.2rem; bottom: 18px; right: 18px; }
+        }
+        @media (max-width: 480px) {
+            .hero-buttons .btn-primary, .hero-buttons .btn-outline {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- NAV -->
+    <nav>
+        <div class="logo">Nova<span>Byte</span></div>
+        <div class="nav-links">
+            <a href="#servicios">Servicios</a>
+            <a href="#portafolio">Portafolio</a>
+            <a href="#porque">Nosotros</a>
+            <a href="#cotizacion">Cotizar</a>
+            <a href="#contacto">Contacto</a>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="inicio">
+        <div class="hero-tag">🚀 Innovación digital a tu medida</div>
+        <h1>Convertimos tus ideas en <span class="highlight">soluciones digitales</span>.</h1>
+        <p class="hero-sub">Desarrollo web, aplicaciones, sistemas y automatizaciones a medida.</p>
+        <div class="hero-buttons">
+            <a href="#cotizacion" class="btn-primary">Cotizar proyecto</a>
+            <a href="#servicios" class="btn-outline">Ver servicios</a>
+        </div>
+
+        <div class="offer-box">
+            <span class="fire">🔥</span>
+            <strong>OFERTA DE APERTURA</strong>
+            <span class="highlight-price">Desarrollos desde US$20</span>
+            <span class="desc">Hasta 70% de descuento hasta el 3 de septiembre.</span>
+        </div>
+    </section>
+
+    <!-- SERVICIOS -->
+    <section id="servicios">
+        <h2 class="section-title">Nuestros <span class="neon-text">servicios</span></h2>
+        <p class="section-sub">Soluciones tecnológicas con calidad y enfoque en resultados.</p>
+        <div class="services-grid">
+            <div class="service-card"><div class="icon">🌐</div><h4>Páginas web</h4></div>
+            <div class="service-card"><div class="icon">📱</div><h4>Aplicaciones</h4></div>
+            <div class="service-card"><div class="icon">⚙️</div><h4>Sistemas personalizados</h4></div>
+            <div class="service-card"><div class="icon">🤖</div><h4>Automatizaciones</h4></div>
+            <div class="service-card"><div class="icon">🐍</div><h4>Python</h4></div>
+            <div class="service-card"><div class="icon">☕</div><h4>Java</h4></div>
+            <div class="service-card"><div class="icon">🎨</div><h4>HTML/CSS</h4></div>
+            <div class="service-card"><div class="icon">💻</div><h4>Soluciones personalizadas</h4></div>
+        </div>
+    </section>
+
+    <!-- PORTAFOLIO -->
+    <section id="portafolio">
+        <h2 class="section-title">Portafolio <span class="neon-text">demostrativo</span></h2>
+        <p class="section-sub">Proyectos de ejemplo que reflejan nuestra calidad y versatilidad.</p>
+        <div class="portfolio-grid">
+            <div class="portfolio-item">
+                <div class="portfolio-img">🛒</div>
+                <div class="portfolio-info">
+                    <h4>E‑commerce Nova</h4>
+                    <p>Tienda online con panel administrativo y pasarela de pago.</p>
+                    <span class="demo-tag">📌 Demostrativo</span>
+                </div>
+            </div>
+            <div class="portfolio-item">
+                <div class="portfolio-img">📊</div>
+                <div class="portfolio-info">
+                    <h4>Dashboard Financiero</h4>
+                    <p>Visualización de datos en tiempo real para toma de decisiones.</p>
+                    <span class="demo-tag">📌 Demostrativo</span>
+                </div>
+            </div>
+            <div class="portfolio-item">
+                <div class="portfolio-img">🤖</div>
+                <div class="portfolio-info">
+                    <h4>Bot automatización</h4>
+                    <p>Flujo de tareas repetitivas con integración API y notificaciones.</p>
+                    <span class="demo-tag">📌 Demostrativo</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- POR QUÉ -->
+    <section id="porque">
+        <h2 class="section-title">¿Por qué <span class="neon-text">NovaByte</span>?</h2>
+        <p class="section-sub">Diseño, velocidad y atención directa para tu proyecto.</p>
+        <div class="why-grid">
+            <div class="why-item"><span class="emoji-big">✨</span> Diseños modernos</div>
+            <div class="why-item"><span class="emoji-big">🧩</span> Soluciones personalizadas</div>
+            <div class="why-item"><span class="emoji-big">💰</span> Precios accesibles</div>
+            <div class="why-item"><span class="emoji-big">💬</span> Atención directa</div>
+            <div class="why-item"><span class="emoji-big">⚡</span> Desarrollo rápido</div>
+        </div>
+    </section>
+
+    <!-- COTIZACIÓN -->
+    <section id="cotizacion">
+        <h2 class="section-title">Solicita tu <span class="neon-text">cotización</span></h2>
+        <p class="section-sub">Cuéntanos tu idea y te responderemos con una propuesta a medida.</p>
+        <div class="form-card">
+            <form id="cotizacionForm">
+                <div class="form-group">
+                    <label>Nombre completo</label>
+                    <input type="text" id="nombre" placeholder="Ej: Ana Rodríguez" required>
+                </div>
+                <div class="form-group">
+                    <label>Contacto (teléfono o email)</label>
+                    <input type="text" id="contacto" placeholder="+56 9 3571 6250" required>
+                </div>
+                <div class="form-group">
+                    <label>Tipo de proyecto</label>
+                    <select id="tipoProyecto">
+                        <option value="Página web">🌐 Página web</option>
+                        <option value="Aplicación">📱 Aplicación</option>
+                        <option value="Sistema personalizado">⚙️ Sistema personalizado</option>
+                        <option value="Automatización">🤖 Automatización</option>
+                        <option value="Otro">💡 Otro</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Descripción breve</label>
+                    <textarea id="descripcion" placeholder="¿Qué necesitas? (ej: e-commerce, app de entregas...)" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Presupuesto estimado (USD)</label>
+                    <input type="text" id="presupuesto" placeholder="Ej: 500">
+                </div>
+                <div class="form-group">
+                    <label>Plazo deseado</label>
+                    <input type="text" id="plazo" placeholder="Ej: 3 semanas">
+                </div>
+                <button type="submit" class="btn-whatsapp">📲 Solicitar cotización por WhatsApp</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto">
+        <h2 class="section-title">Contacto <span class="neon-text">directo</span></h2>
+        <div class="contact-row">
+            <div class="contact-item"><span>📱</span> <a href="https://wa.me/56935716250" target="_blank">+56 9 3571 6250</a></div>
+            <div class="contact-item"><span>📷</span> <a href="#">@novabyte.dev</a></div>
+            <div class="contact-item"><span>✉️</span> <a href="mailto:hola@novabyte.dev">hola@novabyte.dev</a></div>
+        </div>
+        <p style="margin-top: 30px; color: #778fa8; font-size: 0.95rem;">📍 Concepción, Chile · Estamos listos para construir tu próximo proyecto.</p>
+    </section>
+
+    <!-- FOOTER -->
+    <div class="footer">
+        <span>© 2026 NovaByte · Desarrollo digital</span>
+        <span>Hecho con ⚡ en Concepción, Chile</span>
+    </div>
+
+</div>
+
+<!-- BOTÓN FLOTANTE WHATSAPP -->
+<a href="https://wa.me/56935716250?text=Hola%20NovaByte%2C%20quiero%20cotizar%20un%20proyecto" target="_blank" class="float-wa" aria-label="WhatsApp">
+    💬
+</a>
+
+<script>
+    (function() {
+        // Formulario -> WhatsApp
+        const form = document.getElementById('cotizacionForm');
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const nombre = document.getElementById('nombre').value.trim() || 'Cliente';
+            const contacto = document.getElementById('contacto').value.trim() || 'sin contacto';
+            const tipo = document.getElementById('tipoProyecto').value;
+            const descripcion = document.getElementById('descripcion').value.trim() || 'Sin descripción';
+            const presupuesto = document.getElementById('presupuesto').value.trim() || 'No especificado';
+            const plazo = document.getElementById('plazo').value.trim() || 'No especificado';
+
+            const mensaje = `*NovaByte · Cotización*
+• Nombre: ${nombre}
+• Contacto: ${contacto}
+• Tipo: ${tipo}
+• Descripción: ${descripcion}
+• Presupuesto: $${presupuesto}
+• Plazo: ${plazo}`;
+
+            const encoded = encodeURIComponent(mensaje);
+            const numero = '56935716250';
+            window.open(`https://wa.me/${numero}?text=${encoded}`, '_blank');
+        });
+
+        // Intersection Observer para animar secciones al hacer scroll
+        const sections = document.querySelectorAll('section');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+
+        sections.forEach(sec => observer.observe(sec));
+
+        // Efecto sutil en el nav al hacer scroll
+        const nav = document.querySelector('nav');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 60) {
+                nav.style.borderBottom = '1px solid #1e90ff44';
+                nav.style.boxShadow = '0 4px 30px #00000066';
+            } else {
+                nav.style.borderBottom = '1px solid #1e2a36';
+                nav.style.boxShadow = 'none';
+            }
+        });
+
+        // Scroll suave para enlaces internos (con offset)
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                const targetEl = document.querySelector(targetId);
+                if (targetEl) {
+                    e.preventDefault();
+                    const navHeight = document.querySelector('nav').offsetHeight;
+                    const targetPos = targetEl.getBoundingClientRect().top + window.pageYOffset - navHeight - 10;
+                    window.scrollTo({ top: targetPos, behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Animación de entrada para el hero (ya tiene fadeUp)
+        // pequeña mejora: al cargar, el hero ya está visible
+        document.querySelector('.hero').style.opacity = '1';
+        document.querySelector('.hero').style.transform = 'translateY(0)';
+    })();
+</script>
+
+</body>
+</html>
